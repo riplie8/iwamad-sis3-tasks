@@ -19,14 +19,14 @@ export default function TaskDetailScreen() {
         <Text style={styles.missingText}>
           There is no task with the id “{id}”. It may have been deleted.
         </Text>
-        <AppButton label="Back to tasks" onPress={() => router.replace('/')} />
+        <AppButton label="Back to tasks" onPress={() => router.dismissTo('/')} />
       </View>
     );
   }
 
   const handleDelete = () => {
     deleteTask(task.id);
-    router.replace('/');
+    router.dismissTo('/');
   };
 
   return (

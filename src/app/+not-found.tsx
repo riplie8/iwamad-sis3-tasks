@@ -11,7 +11,7 @@ export default function NotFoundScreen() {
       <Text style={styles.message}>
         This address does not match a screen in the task manager.
       </Text>
-      <AppButton label="Back to tasks" onPress={() => router.replace('/')} />
+      <AppButton label="Back to tasks" onPress={() => router.dismissTo('/')} />
     </View>
   );
 }

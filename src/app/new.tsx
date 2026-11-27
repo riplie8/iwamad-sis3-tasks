@@ -26,7 +26,7 @@ export default function NewTaskScreen() {
     }
 
     addTask(title, notes);
-    router.replace('/');
+    router.dismissTo('/');
   };
 
   const handleTitleChange = (value: string) => {
