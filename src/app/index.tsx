@@ -6,7 +6,7 @@ import TaskRow from '@/components/TaskRow';
 import { useTasks } from '@/context/TasksContext';
 
 export default function TasksScreen() {
-  const { tasks } = useTasks();
+  const { tasks, deleteTask } = useTasks();
 
   return (
     <FlatList
@@ -37,6 +37,7 @@ export default function TasksScreen() {
       renderItem={({ item }) => (
         <TaskRow
           task={item}
+          onDelete={() => deleteTask(item.id)}
           onPress={() =>
             router.push({ pathname: '/tasks/[id]', params: { id: item.id } })
           }
