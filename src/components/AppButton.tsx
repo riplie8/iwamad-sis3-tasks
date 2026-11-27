@@ -33,31 +33,30 @@ export default function AppButton({
 
 const styles = StyleSheet.create({
   button: {
-    minHeight: 48,
-    borderRadius: 14,
-    paddingHorizontal: 20,
+    minHeight: 44,
+    borderRadius: 6,
+    paddingHorizontal: 16,
     justifyContent: 'center',
     alignItems: 'center',
   },
   primary: {
-    backgroundColor: '#2855D9',
+    backgroundColor: '#007AFF',
   },
   danger: {
-    backgroundColor: '#C7384F',
+    backgroundColor: '#D32F2F',
   },
   secondary: {
-    backgroundColor: '#E9EEFF',
+    backgroundColor: '#E5E5E5',
   },
   pressed: {
-    opacity: 0.72,
-    transform: [{ scale: 0.98 }],
+    opacity: 0.6,
   },
   label: {
     color: '#FFFFFF',
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   secondaryLabel: {
-    color: '#23429B',
+    color: '#222222',
   },
 });

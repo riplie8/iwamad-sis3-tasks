@@ -16,16 +16,11 @@ export default function TasksScreen() {
       keyboardShouldPersistTaps="handled"
       ListHeaderComponent={
         <View style={styles.header}>
-          <Text style={styles.eyebrow}>TASK MANAGER</Text>
-          <Text style={styles.heading}>Keep today manageable.</Text>
           <Text style={styles.intro}>
-            Create a task, tap it for details, or swipe left to delete it.
+            Swipe left on a task to delete it.
           </Text>
           <AppButton label="Add a task" onPress={() => router.push('/new')} />
-          <View style={styles.countRow}>
-            <Text style={styles.sectionTitle}>Your tasks</Text>
-            <Text style={styles.count}>{tasks.length}</Text>
-          </View>
+          <Text style={styles.sectionTitle}>Tasks ({tasks.length})</Text>
         </View>
       }
       ListEmptyComponent={
@@ -50,75 +45,41 @@ export default function TasksScreen() {
 const styles = StyleSheet.create({
   list: {
     flexGrow: 1,
-    padding: 20,
-    paddingBottom: 40,
+    padding: 16,
+    backgroundColor: '#FFFFFF',
   },
   emptyList: {
     flexGrow: 1,
   },
   header: {
-    gap: 10,
-    marginBottom: 8,
-  },
-  eyebrow: {
-    color: '#6677AA',
-    fontSize: 12,
-    fontWeight: '800',
-    letterSpacing: 1.6,
-  },
-  heading: {
-    color: '#14203A',
-    fontSize: 30,
-    lineHeight: 36,
-    fontWeight: '800',
+    marginBottom: 12,
   },
   intro: {
-    color: '#59647B',
-    fontSize: 16,
-    lineHeight: 23,
-    marginBottom: 8,
-  },
-  countRow: {
-    marginTop: 14,
-    minHeight: 44,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    color: '#555555',
+    fontSize: 14,
+    marginBottom: 12,
   },
   sectionTitle: {
-    color: '#14203A',
-    fontSize: 20,
-    fontWeight: '800',
-  },
-  count: {
-    minWidth: 32,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 99,
-    overflow: 'hidden',
-    backgroundColor: '#E9EEFF',
-    color: '#2855D9',
-    textAlign: 'center',
-    fontWeight: '800',
+    color: '#222222',
+    fontSize: 18,
+    fontWeight: '600',
+    marginTop: 24,
+    marginBottom: 2,
   },
   emptyState: {
     flex: 1,
-    minHeight: 220,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderStyle: 'dashed',
-    borderColor: '#B8C3DF',
+    minHeight: 180,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 24,
+    padding: 20,
   },
   emptyTitle: {
-    color: '#24314F',
-    fontSize: 19,
-    fontWeight: '800',
+    color: '#222222',
+    fontSize: 18,
+    fontWeight: '600',
   },
   emptyText: {
-    color: '#6D7890',
+    color: '#666666',
     fontSize: 15,
     marginTop: 6,
   },

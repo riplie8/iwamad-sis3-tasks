@@ -1,8 +1,8 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import Animated, {
-  FadeInDown,
-  FadeOutLeft,
+  FadeIn,
+  FadeOut,
   LinearTransition,
 } from 'react-native-reanimated';
 
@@ -14,9 +14,9 @@ type TaskRowProps = {
   onDelete: () => void;
 };
 
-const enteringAnimation = FadeInDown.duration(260);
-const exitingAnimation = FadeOutLeft.duration(220);
-const layoutAnimation = LinearTransition.duration(220);
+const enteringAnimation = FadeIn.duration(200);
+const exitingAnimation = FadeOut.duration(200);
+const layoutAnimation = LinearTransition.duration(200);
 
 export default function TaskRow({ task, onPress, onDelete }: TaskRowProps) {
   return (
@@ -43,9 +43,6 @@ export default function TaskRow({ task, onPress, onDelete }: TaskRowProps) {
           onPress={onPress}
           style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
         >
-          <View style={styles.numberBadge}>
-            <Text style={styles.number}>{task.id}</Text>
-          </View>
           <View style={styles.copy}>
             <Text numberOfLines={1} style={styles.title}>
               {task.title}
@@ -65,75 +62,52 @@ export default function TaskRow({ task, onPress, onDelete }: TaskRowProps) {
 
 const styles = StyleSheet.create({
   animatedRow: {
-    marginBottom: 12,
-    borderRadius: 18,
+    marginBottom: 10,
+    borderRadius: 8,
     overflow: 'hidden',
-    backgroundColor: '#C7384F',
+    backgroundColor: '#D32F2F',
   },
   card: {
-    minHeight: 76,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    borderRadius: 18,
+    minHeight: 68,
+    padding: 14,
+    borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#DDE3F2',
-    backgroundColor: '#FFFFFF',
+    borderColor: '#DDDDDD',
+    backgroundColor: '#F9F9F9',
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    shadowColor: '#172A5B',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 2,
   },
   cardPressed: {
-    backgroundColor: '#F2F5FF',
-    borderColor: '#A8B8E8',
-    transform: [{ scale: 0.99 }],
-  },
-  numberBadge: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    backgroundColor: '#E9EEFF',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  number: {
-    color: '#2855D9',
-    fontSize: 15,
-    fontWeight: '800',
+    backgroundColor: '#EAEAEA',
   },
   copy: {
     flex: 1,
-    gap: 4,
   },
   title: {
-    color: '#14203A',
+    color: '#111111',
     fontSize: 17,
-    fontWeight: '700',
+    fontWeight: '600',
+    marginBottom: 4,
   },
   notes: {
-    color: '#667085',
+    color: '#666666',
     fontSize: 14,
   },
   chevron: {
-    color: '#7A8AB5',
-    fontSize: 28,
-    lineHeight: 30,
+    color: '#777777',
+    fontSize: 24,
+    marginLeft: 8,
   },
   deleteAction: {
-    width: 92,
-    minHeight: 76,
-    paddingHorizontal: 16,
+    width: 80,
+    minHeight: 68,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#C7384F',
+    backgroundColor: '#D32F2F',
   },
   deleteText: {
     color: '#FFFFFF',
     fontSize: 15,
-    fontWeight: '800',
+    fontWeight: '600',
   },
 });

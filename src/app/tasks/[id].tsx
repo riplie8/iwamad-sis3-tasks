@@ -32,13 +32,10 @@ export default function TaskDetailScreen() {
   return (
     <ScrollView contentContainerStyle={styles.content}>
       <Stack.Screen options={{ title: task.title }} />
-      <Text style={styles.eyebrow}>TASK {task.id}</Text>
       <Text style={styles.title}>{task.title}</Text>
 
-      <View style={styles.notesCard}>
-        <Text style={styles.notesLabel}>Notes</Text>
-        <Text style={styles.notes}>{task.notes || 'No notes were added.'}</Text>
-      </View>
+      <Text style={styles.notesLabel}>Notes</Text>
+      <Text style={styles.notes}>{task.notes || 'No notes were added.'}</Text>
 
       <Text style={styles.deleteHint}>
         You can also delete this task by swiping it left on the task list.
@@ -51,8 +48,8 @@ export default function TaskDetailScreen() {
 const styles = StyleSheet.create({
   content: {
     flexGrow: 1,
-    padding: 20,
-    paddingBottom: 40,
+    padding: 16,
+    backgroundColor: '#FFFFFF',
   },
   centered: {
     flex: 1,
@@ -60,42 +57,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  eyebrow: {
-    color: '#6677AA',
-    fontSize: 12,
-    fontWeight: '800',
-    letterSpacing: 1.6,
-  },
   title: {
-    color: '#14203A',
-    fontSize: 30,
-    lineHeight: 37,
-    fontWeight: '800',
-    marginTop: 8,
-    marginBottom: 24,
-  },
-  notesCard: {
-    minHeight: 150,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: '#DDE3F2',
-    backgroundColor: '#FFFFFF',
-    padding: 18,
+    color: '#111111',
+    fontSize: 26,
+    fontWeight: '600',
+    marginBottom: 20,
   },
   notesLabel: {
-    color: '#6677AA',
-    fontSize: 12,
-    fontWeight: '800',
-    letterSpacing: 1.2,
-    marginBottom: 10,
+    color: '#222222',
+    fontSize: 16,
+    fontWeight: '600',
+    marginBottom: 6,
   },
   notes: {
-    color: '#33405C',
-    fontSize: 17,
-    lineHeight: 25,
+    color: '#444444',
+    fontSize: 16,
+    lineHeight: 23,
   },
   deleteHint: {
-    color: '#68738A',
+    color: '#666666',
     fontSize: 14,
     lineHeight: 20,
     marginTop: 'auto',
@@ -103,18 +83,18 @@ const styles = StyleSheet.create({
     paddingTop: 32,
   },
   errorCode: {
-    color: '#AAB6D2',
-    fontSize: 54,
-    fontWeight: '900',
+    color: '#777777',
+    fontSize: 40,
+    fontWeight: '600',
   },
   missingTitle: {
-    color: '#14203A',
-    fontSize: 24,
-    fontWeight: '800',
+    color: '#111111',
+    fontSize: 22,
+    fontWeight: '600',
     marginTop: 8,
   },
   missingText: {
-    color: '#68738A',
+    color: '#666666',
     fontSize: 16,
     lineHeight: 23,
     textAlign: 'center',

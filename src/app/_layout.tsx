@@ -13,10 +13,10 @@ export default function RootLayout() {
           screenOptions={{
             headerBackTitle: 'Tasks',
             headerShadowVisible: false,
-            headerStyle: { backgroundColor: '#F6F8FD' },
-            headerTintColor: '#2855D9',
-            headerTitleStyle: { color: '#14203A', fontWeight: '700' },
-            contentStyle: { backgroundColor: '#F6F8FD' },
+            headerStyle: { backgroundColor: '#FFFFFF' },
+            headerTintColor: '#007AFF',
+            headerTitleStyle: { color: '#111111', fontWeight: '600' },
+            contentStyle: { backgroundColor: '#FFFFFF' },
           }}
         >
           <Stack.Screen name="index" options={{ title: 'My Tasks' }} />

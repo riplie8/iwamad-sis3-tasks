@@ -7,17 +7,17 @@ export type Task = {
 export const initialTasks: Task[] = [
   {
     id: 1,
-    title: 'Review mobile UI notes',
-    notes: 'Revisit the touch target and navigation examples from class.',
+    title: 'Play chess today',
+    notes: 'Play one online game after dinner.',
   },
   {
     id: 2,
-    title: 'Test the app on my phone',
-    notes: 'Check the create, open, swipe, and delete flows in Expo Go.',
+    title: 'Buy groceries',
+    notes: 'Milk, bread, eggs, and some fruit.',
   },
   {
     id: 3,
-    title: 'Prepare the SIS submission',
-    notes: 'Export the web build, verify the deep link, and add a phone screenshot.',
+    title: 'Call grandma',
+    notes: 'Call her in the evening.',
   },
 ];
